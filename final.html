@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Akshita 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4b7d, #ff005d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    width: 90%;
+    max-width: 360px;
+    padding: 30px 20px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ff005d;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff005d;
+    color: white;
+  }
+
+  #no {
+    background: #ddd;
+  }
+
+  #music {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: none;
+    background: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    top: -10px;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9dcbf81b14.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music">🔈 Music</button>
+
+<div class="card" id="card">
+  <h1>AKSHITA 💖<br>Will you be my Valentine?</h1>
+  <button id="yes">Yes 😍</button>
+  <button id="no">No 🙄</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const musicBtn = document.getElementById("music");
+  const music = document.getElementById("bgMusic");
+
+  let playing = false;
+
+  musicBtn.onclick = () => {
+    if (!playing) {
+      music.play();
+      musicBtn.textContent = "🔊 Music ON";
+    } else {
+      music.pause();
+      musicBtn.textContent = "🔈 Music";
+    }
+    playing = !playing;
+  };
+
+  function moveNo() {
+    noBtn.style.transform =
+      "translate(" +
+      (Math.random() * 200 - 100) +
+      "px," +
+      (Math.random() * 200 - 100) +
+      "px)";
+  }
+
+  noBtn.onmouseover = moveNo;
+  noBtn.ontouchstart = moveNo;
+
+  yesBtn.onclick = () => {
+    launchConfetti();
+    document.getElementById("card").innerHTML =
+      "<h1>AKSHITA 💕<br>You’re my Valentine 💘</h1>";
+  };
+
+  function launchConfetti() {
+    const colors = ["#ff005d", "#ffd700", "#ffffff"];
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
